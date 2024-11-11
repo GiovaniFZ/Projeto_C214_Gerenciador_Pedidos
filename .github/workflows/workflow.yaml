@@ -12,7 +12,7 @@ jobs:
       - name: Run tests using pyunit
         run: | 
           pip install html-testRunner
-          python3 tests.py
+          python3 -m unittest
     
   build:
     name: Upload artifacts
@@ -20,11 +20,12 @@ jobs:
     needs: test
     steps:
       - uses: actions/checkout@v4
-      - name: Build python package with setup.py
+      - name: Build python package and generate test report
         run: |
+          python3 -m pip install --upgrade html-testRunner
+          python3 tests.py
           python3 -m pip install --upgrade build
           python3 -m build
-          ls
           
       - name: Upload build artifact
         uses: actions/upload-artifact@v3
