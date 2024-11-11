@@ -28,7 +28,8 @@ class TestClass(unittest.TestCase):
     def test_value(self):
         manager = Manage(name='Giovani', age=12, register=123, month_value=12.50)
         self.assertEqual(manager.checkValue(), 12.50)
-        
+
+    # Negative tests
     def test_incorrect_age(self):
         manager = Manage(name='Giovani', age=15, register=123, month_value=12.50)
         self.assertNotEqual(manager.checkAge(), 12)
@@ -48,6 +49,38 @@ class TestClass(unittest.TestCase):
         value = 12.50
         manager = Manage(name, age, register, value)
         self.assertEqual('Name is too small!', manager.checkName())
+
+    def test_name_incorrect(self):
+        name = 'Bruno'
+        age = 12
+        register = 123
+        value = 12.50
+        manager = Manage(name, age, register, value)
+        self.assertEqual(manager.checkName(), "Name is incorrect!")
+
+    def test_incorrect_register(self):
+        name = 'Giovani'
+        age = 12
+        register = 456
+        value = 12.50
+        manager = Manage(name, age, register, value)
+        self.assertNotEqual(manager.checkRegister(), 123)
+
+    def test_incorrect_value(self):
+        name = 'Giovani'
+        age = 12
+        register = 123
+        value = 15.00
+        manager = Manage(name, age, register, value)
+        self.assertNotEqual(manager.checkValue(), 12.50)
+
+    def test_zero_value(self):
+        name = 'Giovani'
+        age = 12
+        register = 123
+        value = 0.0
+        manager = Manage(name, age, register, value)
+        self.assertEqual(manager.checkValue(), 0.0)
 
 if __name__ == '__main__':
     with open("test_report.html", "w") as f:
