@@ -9,6 +9,8 @@ class Manage:
         name_len = len(self.name)
         if(name_len > 25):
             return 'Name is too big!'
+        elif(name_len < 3):
+            return 'Name is too small!'
         else:
             return self.name
     
