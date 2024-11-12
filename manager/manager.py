@@ -11,8 +11,8 @@ class Manage:
             return 'Name is too big!'
         elif(name_len < 3):
             return 'Name is too small!'
-        elif self.name.lower() != 'giovani':
-            return 'Name is incorrect!'
+        elif self.name[0].islower():
+            return 'First letter must be capital!'
         else:
             return self.name
     
