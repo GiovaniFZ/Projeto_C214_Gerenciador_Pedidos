@@ -35,7 +35,7 @@ Esse comando executará os testes e criará uma pasta reports onde será gerado 
 Após a execução dos testes, acesse o relatório HTML localizado na pasta reports. Abra o arquivo .html gerado para visualizar o relatório dos testes.
 Exemplo de Uso
 O código a seguir mostra como instanciar a classe Manage e utilizar o método checkAge():
-
+```python
 from manager.manager import Manage
 
 # Cria uma instância da classe Manage
@@ -43,7 +43,8 @@ from manager.manager import Manage
 
 # Verifica a idade e exibe o valor mensal
 print(manager.checkAge())  # Saída esperada: 12.50
-Estrutura do Teste
+```
+# Estrutura do Teste
 O arquivo test_manager.py inclui uma série de testes, como mostrado no exemplo abaixo:
 
 ```python
