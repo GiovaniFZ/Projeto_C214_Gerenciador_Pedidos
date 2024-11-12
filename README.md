@@ -9,15 +9,15 @@ Git (opcional): Para clonar o repositório (ou baixe diretamente o código em um
 # Instalação
 # 1- Clone o Repositório 
 
-git clone https://github.com/GiovaniFZ/Projeto_C214_Teoria
+`git clone https://github.com/GiovaniFZ/Projeto_C214_Teoria`
 
-cd seu-repositorio
+`cd [seu-repositorio]`
 
 # 2- Instale as Dependências
 
 Use o pip para instalar as dependências do projeto, incluindo o HtmlTestRunner:
 
-pip install -r requirements.txt
+`pip install -r requirements.txt`
 
 
 # Executando os Testes
@@ -26,7 +26,7 @@ Os testes são escritos com a biblioteca unittest e o HtmlTestRunner para gerar 
 Para executar os testes:
 Execute o Arquivo de Testes a partir do diretório raiz do projeto, execute o seguinte comando para rodar os testes e gerar o relatório HTML:
 
-python -m unittest tests/test_manager.py
+`python -m unittest`
 
 Esse comando executará os testes e criará uma pasta reports onde será gerado o relatório HTML do HtmlTestRunner.
 
@@ -39,13 +39,14 @@ O código a seguir mostra como instanciar a classe Manage e utilizar o método c
 from manager.manager import Manage
 
 # Cria uma instância da classe Manage
-manager = Manage(name='Giovani', age=12, register=123, month_value=12.50)
+`manager = Manage(name='Giovani', age=12, register=123, month_value=12.50)`
 
 # Verifica a idade e exibe o valor mensal
 print(manager.checkAge())  # Saída esperada: 12.50
 Estrutura do Teste
 O arquivo test_manager.py inclui uma série de testes, como mostrado no exemplo abaixo:
 
+```python
 import unittest
 from manager.manager import Manage
 from HtmlTestRunner import HTMLTestRunner
@@ -63,7 +64,5 @@ class TestClass(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(testRunner=HTMLTestRunner(output='reports'))
+```
 Esse arquivo de teste define casos de teste para a classe Manage e usa o HTMLTestRunner para gerar relatórios.
-
-Licença
-Este projeto é distribuído sob a licença MIT. Consulte o arquivo LICENSE para obter mais detalhes.

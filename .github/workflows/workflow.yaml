@@ -5,7 +5,7 @@ on:
 
 jobs:
   test:
-    name: Test with Python
+    name: Tests using python
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
