@@ -50,13 +50,13 @@ class TestClass(unittest.TestCase):
         manager = Manage(name, age, register, value)
         self.assertEqual('Name is too small!', manager.checkName())
 
-    def test_name_incorrect(self):
-        name = 'Bruno'
+    def test_name_first_letter_capital(self):
+        name = 'giovani'
         age = 12
         register = 123
         value = 12.50
         manager = Manage(name, age, register, value)
-        self.assertEqual(manager.checkName(), "Name is incorrect!")
+        self.assertEqual(manager.checkName(), "First letter must be capital!")
 
     def test_incorrect_register(self):
         name = 'Giovani'
